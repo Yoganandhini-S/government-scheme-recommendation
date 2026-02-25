@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Login</h3>
+<form method="POST">
+    <input class="form-control mb-2" name="username" placeholder="Username">
+    <input type="password" class="form-control mb-2" name="password" placeholder="Password">
+
+    <img src="data:image/png;base64,{{ captcha_image }}" alt="CAPTCHA"><br><br>
+    <input class="form-control mb-2" name="captcha" placeholder="Enter CAPTCHA">
+
+    <button class="btn btn-primary">Login</button>
+    <a href="/register">Register</a>
+</form>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h3>Welcome, {{ session['user'] }} 👋</h3>
+        <a href="/logout" class="btn btn-danger">Logout</a>
+    </div>
+
+    <hr>
+
+    <div class="row mt-4">
+
+        <!-- Recommendation Form -->
+        <div class="col-md-8">
+            <div class="card shadow p-4">
+                <h4 class="mb-3">Find Eligible Government Schemes</h4>
+
+                <form action="/recommend" method="POST">
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>Age</label>
+                            <input type="number" name="age" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Income</label>
+                            <input type="number" name="income" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Gender</label>
+                            <select name="gender" class="form-control">
+                              {% for g in genders %}
+                                <option value="{{ g }}">{{ g }}</option>
+                              {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>Category</label>
+                            <select name="category" class="form-control">
+                              {% for c in categories %}
+                                <option value="{{ c }}">{{ c }}</option>
+                              {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Occupation</label>
+                            <input type="text" name="occupation" class="form-control" required>
+                            <select name="occupation" class="form-control">
+                                {% for o in occupations %}
+                                    <option value="{{ o }}">{{ o }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Area Type</label>
+                            <select name="area_type" class="form-control">
+                                {% for a in area_types %}
+                                    <option value="{{ a }}">{{ a }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>Disability</label>
+                          <select name="disability" class="form-control">
+                                {% for d in disabilities %}
+                                  <option value="{{ d }}">{{ d }}</option>
+                                {% endfor %}
+                          </select>
+                        </div>
+
+                        <div class="col-md-8 mb-3">
+                            <label>State</label>
+                            <input type="text" name="state" class="form-control" required>
+                            <select name="state" class="form-control">
+                                {% for s in states %}
+                                    <option value="{{ s }}">{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Get Recommended Schemes
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="col-md-4">
+            <div class="card shadow p-4 mb-3">
+                <h5>Quick Actions</h5>
+                <a href="/my_applications" class="btn btn-info w-100 mb-2">
+                    Track My Applications
+                </a>
+            </div>
+
+            <div class="card shadow p-4">
+                <h6>Portal Information</h6>
+                <p>This AI-powered system helps citizens find eligible Central and State Government schemes based on their profile.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

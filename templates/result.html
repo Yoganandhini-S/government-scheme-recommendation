@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Recommended Schemes</h3>
+
+{% for scheme in schemes %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ scheme.Scheme_Name }}</h5>
+        <p>{{ scheme.Description }}</p>
+        <p><b>Documents:</b> {{ scheme.Required_Documents }}</p>
+        <a href="{{ scheme.Official_Link }}" target="_blank">Official Link</a>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
